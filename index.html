@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIMBUN | Ruang Inklusif Membangun Budi dan Nurani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #1a936f;
+            --primary-dark: #147255;
+            --primary-light: #88d498;
+            --secondary: #f3e9d2;
+            --accent: #ff6b6b;
+            --accent-dark: #ee5a5a;
+            --light: #f9f7f3;
+            --dark: #114b5f;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --gradient-primary: linear-gradient(135deg, #1a936f 0%, #114b5f 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            --gradient-light: linear-gradient(135deg, #f9f7f3 0%, #f3e9d2 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+            --border-radius: 20px;
+            --border-radius-sm: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-main {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .logo-sub {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover:after, nav a.active:after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .cta-button {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: var(--gradient-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+            opacity: 0.2;
+        }
+        
+        .hero:after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -50px;
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-text h1 span {
+            color: var(--accent);
+            -webkit-text-fill-color: var(--accent);
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: var(--gray);
+            max-width: 90%;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .secondary-button {
+            background: white;
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--primary-light);
+        }
+        
+        .secondary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            color: var(--primary);
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hero-image:hover img {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+        
+        .hero-image:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary-light);
+            border-radius: var(--border-radius);
+            top: 20px;
+            left: 20px;
+            z-index: -1;
+        }
+        
+        /* Section Common */
+        .section {
+            padding: 120px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 6px;
+            background: var(--gradient-accent);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            width: 180px;
+        }
+        
+        .about-badge .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+        
+        .about-badge .text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .acronym {
+            background: var(--gradient-light);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+        }
+        
+        .acronym h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .acronym-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .acronym-item {
+            text-align: center;
+            padding: 20px 15px;
+            background: white;
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .acronym-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .acronym-letter {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .acronym-word {
+            font-weight: 700;
+            color: var(--dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .acronym-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Programs Section */
+        .programs {
+            background: var(--gradient-light);
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .program-header {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .program-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .program-card:hover .program-header img {
+            transform: scale(1.05);
+        }
+        
+        .program-category {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        
+        .program-content {
+            padding: 30px;
+        }
+        
+        .program-content h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .program-features {
+            margin: 20px 0;
+            list-style: none;
+        }
+        
+        .program-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .program-features li i {
+            color: var(--primary);
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+            top: 0;
+            left: 0;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        /* Dashboard Section */
+        .dashboard {
+            background: var(--gradient-primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard:before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+        }
+        
+        .dashboard:after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -100px;
+        }
+        
+        .dashboard .section-title h2,
+        .dashboard .section-title p {
+            color: white;
+        }
+        
+        .dashboard .section-title h2:after {
+            background: var(--gradient-accent);
+        }
+        
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .dashboard-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .dashboard-feature {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-sm);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .dashboard-feature:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .dashboard-feature i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .dashboard-feature h4 {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .dashboard-feature p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+        
+        .dashboard-preview {
+            position: relative;
+        }
+        
+        .dashboard-preview img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: white;
+        }
+        
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-card {
+            background: var(--gradient-light);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin: 0 20px;
+            text-align: center;
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .testimonial-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 100px 0 40px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-accent);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-about p {
+            color: #adb5bd;
+            margin-bottom: 25px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--gradient-accent);
+            transform: translateY(-5px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+        
+        .footer-links a i {
+            width: 20px;
+            color: var(--primary-light);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #adb5bd;
+        }
+        
+        .footer-contact i {
+            color: var(--primary-light);
+            margin-top: 5px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .newsletter-form button {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 50px 50px 0;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--accent-dark);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-content, .about-content, .dashboard-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .acronym-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+                border-top: 3px solid var(--primary);
+                gap: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 100px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .dashboard-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .acronym-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-button, .secondary-button {
+                padding: 12px 25px;
+                font-size: 0.95rem;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                border-radius: 50px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">RIMBUN</div>
+                        <div class="logo-sub">Ruang Inklusif Membangun Budi dan Nurani</div>
+                    </div>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home" class="active">Beranda</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#programs">Program</a></li>
+                        <li><a href="#features">Fitur</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#contact" class="cta-button">Hubungi Kami <i class="fas fa-arrow-right"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text animate-on-scroll">
+                    <h1>Ruang <span>Inklusif</span> untuk Membangun Budi dan Nurani</h1>
+                    <p>Rimbun adalah platform revolusioner dalam edukasi anti-bullying yang mengedepankan pendekatan holistik berbasis empati, keterlibatan komunitas, dan transformasi budaya sekolah.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#programs" class="cta-button">Jelajahi Program <i class="fas fa-rocket"></i></a>
+                        <a href="#about" class="secondary-button">Pelajari Lebih Lanjut</a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="250">0</span>
+                            <span class="stat-label">Sekolah Mitra</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="75">0</span>
+                            <span class="stat-label">% Penurunan Bullying</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="50">0</span>
+                            <span class="stat-label">Kota/Kabupaten</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image animate-on-scroll">
+                    <img src="https://bimba-aiueo.com/wp-content/uploads/2017/03/2016082511083566319.jpg" alt="Siswa belajar bersama dalam lingkungan yang inklusif">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Apa itu RIMBUN?</h2>
+                <p>Sebuah pendekatan transformatif dalam menciptakan lingkungan belajar yang bebas dari perundungan melalui pengembangan budi pekerti dan nurani</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image animate-on-scroll">
+                    <img src="https://incaschool.sch.id/wp-content/uploads/2025/06/pexels-max-fischer-5212687.jpg" alt="Siswa berdiskusi dalam kelompok">
+                    <div class="about-badge">
+                        <span class="number">98%</span>
+                        <span class="text">Kepuasan Pengguna</span>
+                    </div>
+                </div>
+                
+                <div class="about-text animate-on-scroll">
+                    <h3>Mengubah Budaya Sekolah dari Dalam</h3>
+                    <p>Rimbun hadir sebagai solusi komprehensif terhadap permasalahan bullying di lingkungan pendidikan dengan pendekatan yang berfokus pada pembangunan karakter, empati, dan kesadaran sosial.</p>
+                    
+                    <p>Berbeda dengan program anti-bullying konvensional, Rimbun tidak hanya merespon insiden, tetapi membangun ekosistem sekolah yang secara aktif mencegah terjadinya perundungan melalui penguatan nilai-nilai kemanusiaan.</p>
+                    
+                    <p>Program kami dirancang berdasarkan penelitian mendalam dan telah teruji efektif mengurangi kasus bullying hingga 75% di sekolah-sekolah mitra kami.</p>
+                    
+                    <div class="acronym animate-on-scroll">
+                        <h3>Makna RIMBUN</h3>
+                        <div class="acronym-grid">
+                            <div class="acronym-item">
+                                <span class="acronym-letter">R</span>
+                                <span class="acronym-word">Ruang</span>
+                                <span class="acronym-desc">Lingkungan fisik dan psikologis yang aman</span>
+                            </div>
+                            <div class="acronym-item">
+                                <span class="acronym-letter">I</span>
+                                <span class="acronym-word">Inklusif</span>
+                                <span class="acronym-desc">Menerima dan menghargai semua perbedaan</span>
+                            </div>
+                            <div class="acronym-item">
+                                <span class="acronym-letter">M</span>
+                                <span class="acronym-word">Membangun</span>
+                                <span class="acronym-desc">Mengembangkan karakter dan keterampilan sosial</span>
+                            </div>
+                            <div class="acronym-item">
+                                <span class="acronym-letter">B</span>
+                                <span class="acronym-word">Budi</span>
+                                <span class="acronym-desc">Akal, pikiran, dan budi pekerti luhur</span>
+                            </div>
+                            <div class="acronym-item">
+                                <span class="acronym-letter">U</span>
+                                <span class="acronym-word">dan</span>
+                                <span class="acronym-desc">Penghubung nilai intelektual dan spiritual</span>
+                            </div>
+                            <div class="acronym-item">
+                                <span class="acronym-letter">N</span>
+                                <span class="acronym-word">Nurani</span>
+                                <span class="acronym-desc">Hati nurani dan kesadaran moral</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="section programs" id="programs">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Program Rimbun</h2>
+                <p>Paket program komprehensif yang dapat disesuaikan dengan kebutuhan sekolah Anda</p>
+            </div>
+            
+            <div class="programs-grid">
+                <div class="program-card animate-on-scroll">
+                    <div class="program-header">
+                        <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80" alt="Pelatihan Guru">
+                        <div class="program-category">Untuk Guru & Staf</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>Pelatihan Master Trainer</h3>
+                        <p>Program pelatihan intensif untuk membekali guru dengan keterampilan mengidentifikasi, mencegah, dan menangani bullying secara efektif.</p>
+                        
+                        <ul class="program-features">
+                            <li><i class="fas fa-check-circle"></i> Modul pelatihan komprehensif</li>
+                            <li><i class="fas fa-check-circle"></i> Sertifikasi nasional</li>
+                            <li><i class="fas fa-check-circle"></i> Coaching berkelanjutan</li>
+                            <li><i class="fas fa-check-circle"></i> Akses ke komunitas praktisi</li>
+                        </ul>
+                        
+                        <a href="#" class="cta-button" style="width: 100%; text-align: center;">Info Detail</a>
+                    </div>
+                </div>
+                
+                <div class="program-card animate-on-scroll">
+                    <div class="program-header">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1422&q=80" alt="Program Siswa">
+                        <div class="program-category">Untuk Siswa</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>Kurikulum Empati Aktif</h3>
+                        <p>Materi pembelajaran interaktif yang mengembangkan kecerdasan emosional, empati, dan keterampilan menjadi upstander.</p>
+                        
+                        <ul class="program-features">
+                            <li><i class="fas fa-check-circle"></i> Sesi kelas interaktif</li>
+                            <li><i class="fas fa-check-circle"></i> Aktivitas kelompok kolaboratif</li>
+                            <li><i class="fas fa-check-circle"></i> Projek sosial sekolah</li>
+                            <li><i class="fas fa-check-circle"></i> Penilaian perkembangan karakter</li>
+                        </ul>
+                        
+                        <a href="#" class="cta-button" style="width: 100%; text-align: center;">Info Detail</a>
+                    </div>
+                </div>
+                
+                <div class="program-card animate-on-scroll">
+                    <div class="program-header">
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Program Orang Tua">
+                        <div class="program-category">Untuk Orang Tua</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>Komunitas Orang Tua Peduli</h3>
+                        <p>Program keterlibatan orang tua dalam mendukung anak-anak dan menciptakan lingkungan rumah yang selaras dengan nilai-nilai anti-bullying.</p>
+                        
+                        <ul class="program-features">
+                            <li><i class="fas fa-check-circle"></i> Workshop bulanan</li>
+                            <li><i class="fas fa-check-circle"></i> Panduan komunikasi efektif</li>
+                            <li><i class="fas fa-check-circle"></i> Grup dukungan orang tua</li>
+                            <li><i class="fas fa-check-circle"></i> Konseling keluarga</li>
+                        </ul>
+                        
+                        <a href="#" class="cta-button" style="width: 100%; text-align: center;">Info Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Fitur Unggulan Platform</h2>
+                <p>Teknologi dan metodologi terintegrasi untuk memaksimalkan dampak program</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Kurikulum Berbasis Empati</h3>
+                    <p>Materi pembelajaran yang dirancang berdasarkan neuroscience dan psikologi perkembangan untuk membangun empati secara sistematis.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-network"></i>
+                    </div>
+                    <h3>Pemetaan Sosial Sekolah</h3>
+                    <p>Alat analisis untuk memetakan dinamika hubungan sosial di sekolah dan mengidentifikasi area risiko bullying.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Sistem Pelaporan Aman</h3>
+                    <p>Platform pelaporan insiden bullying yang aman, anonym jika diperlukan, dan terintegrasi dengan sistem respon cepat.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Simulasi Interaktif</h3>
+                    <p>Skenario berbasis gamifikasi untuk melatih respons terhadap berbagai situasi bullying dalam lingkungan virtual yang aman.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Komunitas Online</h3>
+                    <p>Forum diskusi moderasi untuk siswa, guru, dan orang tua untuk berbagi pengalaman dan solusi.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Sertifikasi Sekolah Ramah</h3>
+                    <p>Program sertifikasi untuk sekolah yang berhasil menciptakan lingkungan belajar yang inklusif dan bebas bullying.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="section dashboard" id="dashboard">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Dashboard Analytics Rimbun</h2>
+                <p>Pantau perkembangan dan ukur dampak program dengan alat analisis real-time kami</p>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="dashboard-features">
+                    <div class="dashboard-feature animate-on-scroll">
+                        <i class="fas fa-database"></i>
+                        <h4>Pusat Data Terintegrasi</h4>
+                        <p>Simpan dan kelola semua data program, materi, laporan, dan hasil evaluasi di satu platform terpusat.</p>
+                    </div>
+                    
+                    <div class="dashboard-feature animate-on-scroll">
+                        <i class="fas fa-chart-bar"></i>
+                        <h4>Visualisasi Data Interaktif</h4>
+                        <p>Dashboard dengan grafik dan metrik real-time untuk melacak perkembangan program dan identifikasi tren.</p>
+                    </div>
+                    
+                    <div class="dashboard-feature animate-on-scroll">
+                        <i class="fas fa-bell"></i>
+                        <h4>Sistem Peringatan Dini</h4>
+                        <p>Deteksi pola yang mengkhawatirkan dan terima notifikasi untuk intervensi dini sebelum eskalasi.</p>
+                    </div>
+                    
+                    <div class="dashboard-feature animate-on-scroll">
+                        <i class="fas fa-file-export"></i>
+                        <h4>Pelaporan Otomatis</h4>
+                        <p>Buat laporan periodik untuk pemangku kepentingan dengan template yang dapat disesuaikan.</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-preview animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Dashboard Analytics Rimbun">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column footer-about">
+                    <a href="#" class="logo" style="margin-bottom: 25px; display: inline-block;">
+                        <div class="logo-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="logo-text">
+                            <div class="logo-main">RIMBUN</div>
+                            <div class="logo-sub">Ruang Inklusif Membangun Budi dan Nurani</div>
+                        </div>
+                    </a>
+                    <p>Platform edukasi anti-bullying revolusioner yang mengedepankan pendekatan holistik berbasis empati, keterlibatan komunitas, dan transformasi budaya sekolah.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Tautan Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> Tentang Rimbun</a></li>
+                        <li><a href="#programs"><i class="fas fa-chevron-right"></i> Program</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Fitur Platform</a></li>
+                        <li><a href="#dashboard"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> <span>Riau, Pekanbaru, Indonesia</span></p>
+                        
+                        <p><i class="fas fa-instagram"></i> <span>gosenusa.id</span></p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Dapatkan informasi terbaru tentang program, penelitian, dan sumber daya anti-bullying langsung di inbox Anda.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Email Anda" required>
+                        <button type="submit">Berlangganan</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 RIMBUN - Ruang Inklusif Membangun Budi dan Nurani. Semua hak dilindungi. | Terinspirasi dari program KiVa dengan adaptasi kontekstual Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animate on scroll
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+        
+        const animateOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const windowTop = window.scrollY;
+            const windowBottom = windowTop + windowHeight;
+            
+            animateElements.forEach(element => {
+                const elementTop = element.offsetTop;
+                const elementBottom = elementTop + element.offsetHeight;
+                
+                // Check if element is in viewport
+                if (elementBottom >= windowTop && elementTop <= windowBottom) {
+                    element.classList.add('animated');
+                }
+            });
+        };
+        
+        // Initial check on page load
+        window.addEventListener('load', animateOnScroll);
+        // Check on scroll
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Animated counter for statistics
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        const animateCounter = () => {
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const current = parseInt(stat.innerText);
+                const increment = target / 50; // Adjust speed here
+                
+                if (current < target) {
+                    stat.innerText = Math.ceil(current + increment);
+                    setTimeout(animateCounter, 30);
+                } else {
+                    stat.innerText = target;
+                }
+            });
+        };
+        
+        // Start counter when hero section is in view
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        const heroSection = document.querySelector('.hero');
+        if (heroSection) {
+            observer.observe(heroSection);
+        }
+        
+        // Newsletter form submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // In a real application, you would send this to your server
+            // For now, we'll just show a success message
+            this.innerHTML = '<p style="color: #88d498; font-weight: 600; text-align: center;">Terima kasih! Anda telah berlangganan newsletter Rimbun.</p>';
+            
+            // Reset form after 5 seconds
+            setTimeout(() => {
+                this.innerHTML = `
+                    <input type="email" placeholder="Email Anda" required>
+                    <button type="submit">Berlangganan</button>
+                `;
+                
+                // Re-attach event listener to the new form
+                document.getElementById('newsletterForm').addEventListener('submit', arguments.callee);
+            }, 5000);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Active navigation link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        
+        const activateNavLink = () => {
+            const scrollY = window.pageYOffset;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`nav a[href="#${sectionId}"]`);
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLink.classList.add('active');
+                } else {
+                    navLink.classList.remove('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', activateNavLink);
+    </script>
+</body>
+</html>
